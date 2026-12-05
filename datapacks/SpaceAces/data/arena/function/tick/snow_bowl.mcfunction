@@ -11,9 +11,9 @@ execute unless score #5Hz sab.var matches 2 run return 1
 execute store result score #random_spawn sab.var if data storage space_aces:selected_gamemode gamemode{respawn:"random"}
 
 #if spawnpoints are random, open the tunnel between bases
-execute if score #random_spawn sab.var matches 0 if block 16380 77 -47 air run clone 16380 75 -20 16388 77 -18 16380 77 -47
-#otherwise close the tunnel
 execute if score #random_spawn sab.var matches 1 unless block 16380 77 -47 air run fill 16380 77 -47 16388 79 -45 air
+#otherwise close the tunnel
+execute if score #random_spawn sab.var matches 0 if block 16380 77 -47 air run clone 16380 75 -20 16388 77 -18 16380 77 -47
 
 
 

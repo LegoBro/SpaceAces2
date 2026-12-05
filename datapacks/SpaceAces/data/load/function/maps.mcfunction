@@ -57,6 +57,13 @@ data merge storage space_aces:maps {\
             "gamemodes":[],\
             "creator":"Robeens"\
         },\
+        {\
+            "name":"archives",\
+            "player_count":[1,32],\
+            "center":"19456 100 0",\
+            "gamemodes":[],\
+            "creator":"Flamingosaurus"\
+        },\
     ]\
 }
 

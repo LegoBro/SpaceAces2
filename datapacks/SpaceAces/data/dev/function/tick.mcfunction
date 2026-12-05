@@ -13,6 +13,6 @@ execute as @e[type=marker,tag=dev.spawnpoint_progress_minus] at @s run function 
 function weather:dev_tick
 
 ## Marker Killer
-execute as @e[type=marker,tag=kill_marker] at @s run kill @e[type=marker,limit=2,sort=nearest,distance=..1]
+execute as @e[type=marker,tag=kill_marker] at @s run kill @e[type=marker,limit=2,sort=nearest,distance=..1,tag=!sab.botWaypoint]
 
 execute as @e[type=marker,tag=kill] at @s run kill @s

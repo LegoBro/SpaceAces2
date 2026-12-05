@@ -1,0 +1,1 @@
+$execute positioned ~ ~ ~ run particle trail{color:[0.85,0.85,0.85],target:[$(x),105.0,$(z)],duration:35} ~ ~-1 ~ 0.25 0.25 0.25 1 1 force @a[x=17394,y=80,z=-15,dx=26,dy=30,dz=30]
