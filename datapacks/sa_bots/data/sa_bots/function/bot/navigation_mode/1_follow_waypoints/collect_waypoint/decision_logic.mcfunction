@@ -1,4 +1,7 @@
 #executed by a bot when we've reached a waypoint
+#executed with data entity @s data.move_targets[0]
+#   $(uuid4) = name of the waypoint we're collecting
+#   $(x) $(y) $(z) = the coordinates of our movement target. this might be different than the position of the waypoint!
 
 
 #must be above target, otherwise kick out
@@ -28,8 +31,14 @@ execute if score @s sab.botNavigationMode matches 2..3 run scoreboard players se
 scoreboard players operation #on_ground sab.var = @s sab.onGround
 
 #we can be blocked from collecting this waypoint based on several factors...
+$execute as b-0-0-0-$(uuid4) unless function sa_bots:bot/navigation_mode/1_follow_waypoints/collect_waypoint/target_waypoint_gatekeeping run return 0
+#=====
+
+#final check: LOS must exist to move_target coordinates (#found_target sab.var will be 1 if true)
 scoreboard players set #found_target sab.var 0
-$execute as b-0-0-0-$(uuid4) run function sa_bots:bot/navigation_mode/1_follow_waypoints/collect_waypoint/target_waypoint_gatekeeping
+$execute positioned 0.0 0.0 0.0 positioned ~$(x) ~$(y) ~$(z) run tp e-0-0-0-10 ~ ~ ~ 
+execute as e-0-0-0-10 run function sa_bots:bot/waypoint_nav/check_los_to_waypoint
+tp e-0-0-0-10 0 50 0
 execute if score #found_target sab.var matches 0 run return 0
 #=====
 

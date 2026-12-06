@@ -19,7 +19,7 @@ data modify storage sa_bots:bot_data profiles.all set value [\
     {id:6,username:"FlamingOSrs",profile:"{}"}, \
     {id:7,username:"TDBOT225",profile:"{}"}, \
     {id:8,username:"MrsTrashBot",profile:"{}"}, \
-    {id:9,username:"CPU_9",profile:"{}"}, \
+    {id:9,username:"Robobeens",profile:"{}"}, \
     {id:10,username:"CPU_10",profile:"{}"}, \
     {id:11,username:"CPU_11",profile:"{}"}, \
     {id:12,username:"CPU_12",profile:"{}"}, \
@@ -58,7 +58,7 @@ data modify storage sa_bots:bot_data profiles.all set value [\
     {id:45,username:"CPU_37",profile:"{}"}, \
     {id:46,username:"CPU_37",profile:"{}"}, \
     {id:47,username:"CPU_37",profile:"{}"}, \
-    {id:48,username:"ImaRobot",profile:"{}"}, \
+    {id:48,username:"CPU_38",profile:"{}"}, \
     {id:49,username:"BineBot",profile:"{}"}, \
     {id:50,username:"SK_pulluxx",profile:"{}"} \
 ]

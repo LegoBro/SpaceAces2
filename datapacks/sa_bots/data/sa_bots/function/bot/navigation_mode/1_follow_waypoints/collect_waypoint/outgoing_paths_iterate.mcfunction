@@ -1,5 +1,8 @@
 #get data on the waypoint at index i
 $data modify storage sa_bots:waypoint waypoint_target_string set from entity @s data.outgoing[$(i)][1]
+#event 10 requires us to have a reference to the immediate target waypoint
+#(note that this will be different than the waypoint we evaluate at the end of a subroute)
+data modify storage sa_bots:generic uuid4 set from storage sa_bots:waypoint waypoint_target_string
 #if this is a subroute, look at the endpoint instead
 $execute store result score #read sab.var run data get entity @s data.outgoing[$(i)][3][0]
 $execute if score #read sab.var matches 1.. run data modify storage sa_bots:waypoint waypoint_target_string set from entity @s data.outgoing[$(i)][3][1]

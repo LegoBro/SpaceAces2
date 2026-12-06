@@ -11,9 +11,6 @@ $execute if score @s sab.navSectorCacheChannel$(channel) matches -2147483648..21
 $scoreboard players set #set_index sab.var $(i)
 execute store result score #mark_id sab.var run data get entity @s UUID[3]
 
-#event 10 requires us to have a reference to this waypoint
-execute if score #set_event sab.var matches 10 run data modify storage sa_bots:generic uuid4 set from entity @s data.uuid4
-
 #should this waypoint be avoided?
 execute store result score #avoid_waypoint sab.var run execute if entity @s[tag=sab.avoidWaypoint]
 

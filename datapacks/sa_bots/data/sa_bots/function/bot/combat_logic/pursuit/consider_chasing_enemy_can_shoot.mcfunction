@@ -18,6 +18,13 @@ execute if entity @s[tag=sab.botHasSpecificBuildSpot] run return fail
 execute if entity @s[tag=sab.botFollowingSubRoute] run return fail
 #=====
 
+#higher skill OR higher cooperativeness: kick out if we're doing a task that shouldn't be interrupted
+execute if score @s sab.botSkill matches 6.. if data entity @s data.tasks[0] \
+    if data entity @s data.tasks[0].flags{cannot_interrupt:1} run return fail
+execute if score @s sab.botCooperativeness matches 5.. if data entity @s data.tasks[0] \
+    if data entity @s data.tasks[0].flags{cannot_interrupt:1} run return fail
+#=====
+
 
 #navigate to the person we're looking at
 scoreboard players set #get_id sab.var -1

@@ -12,7 +12,7 @@ execute unless score #5Hz sab.var matches 2 run return 1
 #check if the game is using random spawnpoints
 execute store result score #random_spawn sab.var if data storage space_aces:selected_gamemode gamemode{respawn:"random"}
 #override to "yes" on the first point of payload
-execute if data storage space_aces:selected_gamemode gamemode{name:"payload"} if score checkpoint Numbers matches 0 run \
+execute if data storage space_aces:selected_gamemode gamemode{name:"payload"} if score current_game_time benchmark matches 20..550 run \
     scoreboard players set #random_spawn sab.var 1
 
 #if spawnpoints are random, open the sewer tunnel

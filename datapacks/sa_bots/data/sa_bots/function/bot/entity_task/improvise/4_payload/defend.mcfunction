@@ -22,6 +22,21 @@ execute if score @s sab.botTimeSinceCombat matches 750.. if score @s Team matche
 
 
 #---------------------------------
+#follow behavior
+
+execute store result score #random sab.var run random value 1..100
+
+#if we're following someone else's lead, there's a high chance we go to their sector
+execute if score @s sab.botFollowingPlayerDefensive matches 1.. if score #random sab.var matches 1..80 run scoreboard players set #choice sab.var 26
+
+#if we're the defending leader, there's a higher change we go at the payload or near the front line
+execute if score @s sab.botFollowersDefensive matches 1.. if score #random sab.var matches 1..33 if score @s Team matches 1 run scoreboard players set #choice sab.var 12
+execute if score @s sab.botFollowersDefensive matches 1.. if score #random sab.var matches 1..33 if score @s Team matches 2 run scoreboard players set #choice sab.var 13
+execute if score @s sab.botFollowersDefensive matches 1.. if score #random sab.var matches 34..66 run scoreboard players set #choice sab.var 21
+#---------------------------------
+
+
+#---------------------------------
 #class-specific
 
 execute store result score #random sab.var run random value 1..100
