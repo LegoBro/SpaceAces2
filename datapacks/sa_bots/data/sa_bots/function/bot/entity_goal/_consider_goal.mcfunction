@@ -78,7 +78,7 @@ execute if score @s sab.botGoal matches 1 unless score @s sab.botFollowers match
 #special behavior for "DEFEND" mode
 
 #if we have followers, we must stay in "DEFEND" mode
-execute if score @s sab.botFollowersDefensive matches 1.. run function sa_bots:bot/entity_goal/leader_refresh_follower_count
+execute if score @s sab.botFollowersDefensive matches 1.. run function sa_bots:bot/entity_goal/leader_refresh_follower_count_defensive
 execute if score @s sab.botFollowersDefensive matches 1.. run scoreboard players set @s sab.botGoal 2
 
 #don't follow anyone else if we're a leader

@@ -1,7 +1,7 @@
 #executed by a player that a bot is considering following
 
 
-#if we're a bot: we must have the "PUSH" goal and be doing a base task
+#if we're a bot: we must have the "DEFEND" goal and be doing a base task
 execute if entity @s[tag=sab.botEntity] unless entity @s[tag=!sab.botDoingNonBaseTask,scores={sab.botGoal=2}] run return fail
 #=====
 

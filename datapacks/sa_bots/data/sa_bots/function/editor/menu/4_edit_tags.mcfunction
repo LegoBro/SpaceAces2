@@ -29,5 +29,12 @@ tag @s remove sab.tellMe
 #notify user if they tried and failed to define an endpoint
 function sa_bots:editor/tools/edit/subroute/endpoint_defined_status
 
+#page 1 of 2
+tellraw @s ["\n", \
+    {text:"[<]",color:dark_gray,italic:false}, \
+    {text:" 1/2 ",color:white,italic:true}, \
+    {translate:"sa_bot.generic.button",color:yellow,with:[{text:">"}],click_event:{action:"run_command",command:"/trigger botPathEdit set 71"},hover_event:{action:"show_text",value:{translate:"sa_bot.menu.next"}}} \
+    ]
+
 #back
-tellraw @s ["\n",{translate:"sa_bot.generic.button",color:red,with:[{translate:"sa_bot.menu.back"}],click_event:{action:"run_command",command:"/trigger botPathEdit set 6"},hover_event:{action:"show_text",value:{translate:"sa_bot.menu.back"}}}]
+tellraw @s [{translate:"sa_bot.generic.button",color:red,with:[{translate:"sa_bot.menu.back"}],click_event:{action:"run_command",command:"/trigger botPathEdit set 6"},hover_event:{action:"show_text",value:{translate:"sa_bot.menu.back"}}}]

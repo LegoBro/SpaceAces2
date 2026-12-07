@@ -40,7 +40,7 @@ scoreboard players set #filter_possible_targets sab.var 0
 #pick something close to the front line (but not crossing it)
 scoreboard players set #best sab.var -2147483648
 scoreboard players operation #best sab.var > @e[type=marker,tag=sab.decisionMaker,distance=..1,scores={sab.markDangerEnemyOnly=..9}] sab.markDangerEnemyOnly
-execute as @e[type=marker,tag=sab.decisionMaker,distance=..1,sort=random,scores={sab.markDanger=..0}] \
+execute as @e[type=marker,tag=sab.decisionMaker,distance=..1,sort=random,scores={sab.markDangerEnemyOnly=..9}] \
     if score @s sab.markDangerEnemyOnly = #best sab.var run function sa_bots:bot/entity_task/log_possible_destination/choose_viable_option_first_only
 execute if score #found_destination sab.var matches 0 as @e[type=marker,tag=sab.decisionMaker,distance=..1,sort=random] \
     if score @s sab.markDangerEnemyOnly = #best sab.var run function sa_bots:bot/entity_task/log_possible_destination/choose_viable_option_first_only

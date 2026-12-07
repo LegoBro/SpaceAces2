@@ -63,4 +63,10 @@ execute if score @s botPathEdit matches 62 run function sa_bots:editor/action/to
 execute if score @s botPathEdit matches 63 run function sa_bots:editor/action/toggle_score {name:"#debug_glowing_bots",menu:"16_nav_debug"}
 execute if score @s botPathEdit matches 64 run function sa_bots:editor/action/count_nodes_per_sector
 execute if score @s botPathEdit matches 65 run function sa_bots:editor/action/delete_edit_focus_waypoint
+execute if score @s botPathEdit matches 66 run function sa_bots:editor/action/toggle_waypoint_tag {index:20}
+execute if score @s botPathEdit matches 67 run function sa_bots:editor/action/toggle_waypoint_tag {index:21}
+execute if score @s botPathEdit matches 68 run function sa_bots:editor/action/toggle_waypoint_tag {index:22}
+execute if score @s botPathEdit matches 69 run function sa_bots:editor/action/toggle_waypoint_tag {index:23}
+execute if score @s botPathEdit matches 70 run function sa_bots:editor/action/toggle_waypoint_tag {index:24}
+execute if score @s botPathEdit matches 71 run function sa_bots:editor/menu/4_edit_tags_page_2
 #...

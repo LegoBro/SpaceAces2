@@ -21,3 +21,8 @@ execute if score #signal sab.var matches 16 run return run function sa_bots:edit
 execute if score #signal sab.var matches 17 run return run function sa_bots:editor/menu/edit/node_toggle_tag {tag:"wp.leadsToSniperSpot.red"}
 execute if score #signal sab.var matches 18 run return run function sa_bots:editor/menu/edit/node_toggle_tag {tag:"wp.leadsToExplosiveVantagePoint"}
 execute if score #signal sab.var matches 19 run return run function sa_bots:editor/menu/edit/node_toggle_tag {tag:"wp.explosiveVantagePoint"}
+execute if score #signal sab.var matches 20 run return run function sa_bots:editor/menu/edit/node_toggle_tag {tag:"wp.defensePoint.start"}
+execute if score #signal sab.var matches 21 run return run function sa_bots:editor/menu/edit/node_toggle_tag {tag:"wp.defensePoint.1"}
+execute if score #signal sab.var matches 22 run return run function sa_bots:editor/menu/edit/node_toggle_tag {tag:"wp.defensePoint.2"}
+execute if score #signal sab.var matches 23 run return run function sa_bots:editor/menu/edit/node_toggle_tag {tag:"wp.defensePoint.3"}
+execute if score #signal sab.var matches 24 run return run function sa_bots:editor/menu/edit/node_toggle_tag {tag:"wp.defensePoint.4"}

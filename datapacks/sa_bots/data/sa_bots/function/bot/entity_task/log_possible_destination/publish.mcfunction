@@ -13,6 +13,9 @@ execute if entity @s[tag=sab.notDangerous] run scoreboard players add #count_les
 execute if score @s sab.markDanger > #danger sab.var run tag @s add sab.moreDangerous
 execute if entity @s[tag=sab.moreDangerous] run scoreboard players add #count_more_dangerous sab.var 1
 
+#count how many were published in general
+scoreboard players add #count_destination_published sab.var 1
+
 #cleanup
 tag @s remove sab.setData
 scoreboard players set @s sab.lifespan 1

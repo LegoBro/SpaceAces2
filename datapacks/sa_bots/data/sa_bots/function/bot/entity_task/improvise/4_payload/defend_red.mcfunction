@@ -7,19 +7,21 @@ execute if score @s sab.botPreviousTask matches 3 run scoreboard players set #ra
 execute if score #random sab.var matches 1..10 if score @s Team matches 1 run scoreboard players set #choice sab.var 9
 execute if score #random sab.var matches 1..10 if score @s Team matches 2 run scoreboard players set #choice sab.var 10
 
-#high chance we go to the front line
-execute if score #random sab.var matches 11..60 if score @s Team matches 1 run scoreboard players set #choice sab.var 12
-execute if score #random sab.var matches 11..60 if score @s Team matches 2 run scoreboard players set #choice sab.var 13
+#chance we go to the front line
+execute if score #random sab.var matches 11..25 if score @s Team matches 1 run scoreboard players set #choice sab.var 12
+execute if score #random sab.var matches 11..25 if score @s Team matches 2 run scoreboard players set #choice sab.var 13
 
-#high chance we go near the payload
-execute if score #random sab.var matches 61..90 run scoreboard players set #choice sab.var 21
+#chance we go near the payload
+execute if score #random sab.var matches 26..40 run scoreboard players set #choice sab.var 21
+
+#high chance we go to a defense point
+execute if score #random sab.var matches 41..90 run scoreboard players set #choice sab.var 27
 
 #chance we go at nearest teammate
 execute if score #random sab.var matches 91..100 run scoreboard players set #choice sab.var 3
 
-#go toward the front lines if it's been a long time since we've been in combat
-execute if score @s sab.botTimeSinceCombat matches 750.. if score @s Team matches 1 run scoreboard players set #choice sab.var 12
-execute if score @s sab.botTimeSinceCombat matches 750.. if score @s Team matches 2 run scoreboard players set #choice sab.var 13
+#go near the payload if it's been a long time since we've been in combat
+execute if score @s sab.botTimeSinceCombat matches 950.. run scoreboard players set #choice sab.var 21
 
 
 #---------------------------------
@@ -28,13 +30,18 @@ execute if score @s sab.botTimeSinceCombat matches 750.. if score @s Team matche
 execute store result score #random sab.var run random value 1..100
 
 #if we're following someone else's lead, there's a high chance we go to their sector
-execute if score @s sab.botFollowingPlayerDefensive matches 1.. if score #random sab.var matches 1..80 run scoreboard players set #choice sab.var 26
+execute if score @s sab.botFollowingPlayerDefensive matches 1.. unless score #choice sab.var matches 27 if score #random sab.var matches 1..80 run scoreboard players set #choice sab.var 26
 
-#if we're the defending leader, there's a higher change we go at the payload or near the front line
-execute if score @s sab.botFollowersDefensive matches 1.. if score #random sab.var matches 1..33 if score @s Team matches 1 run scoreboard players set #choice sab.var 12
-execute if score @s sab.botFollowersDefensive matches 1.. if score #random sab.var matches 1..33 if score @s Team matches 2 run scoreboard players set #choice sab.var 13
+#if we're the defending leader, there's a higher change we go at the payload or to a defense point
+execute if score @s sab.botFollowersDefensive matches 1.. if score #random sab.var matches 1..33 if score @s Team matches 1 run scoreboard players set #choice sab.var 21
+execute if score @s sab.botFollowersDefensive matches 1.. if score #random sab.var matches 1..33 if score @s Team matches 2 run scoreboard players set #choice sab.var 27
 execute if score @s sab.botFollowersDefensive matches 1.. if score #random sab.var matches 34..66 run scoreboard players set #choice sab.var 21
 #---------------------------------
+
+
+#ignore class-specific stuff if we want to go for a defend point
+execute if score #choice sab.var matches 27 run return 1
+#=====
 
 
 #---------------------------------

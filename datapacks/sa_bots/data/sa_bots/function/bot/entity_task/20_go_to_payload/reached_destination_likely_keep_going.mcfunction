@@ -27,6 +27,6 @@ execute if entity @s[scores={sab.botGoal=3,sab.botCooperativeness=4..,Team=1}] i
 
 
 #pick task
-execute if score #random sab.var matches 1..3 run function sa_bots:bot/entity_task/switch_base_task_forced_macro {choice:20}
-execute if score #random sab.var matches 4..5 run function sa_bots:bot/entity_task/switch_base_task_forced_macro {choice:21}
-execute if score #random sab.var matches 6.. run function sa_bots:bot/entity_task/_improvise_base_task
+execute if score #random sab.var matches 1..3 run return run function sa_bots:bot/entity_task/switch_base_task_forced_macro {choice:20}
+execute if score #random sab.var matches 4..5 run return run function sa_bots:bot/entity_task/switch_base_task_forced_macro {choice:21}
+execute if score #random sab.var matches 6.. run return run function sa_bots:bot/entity_task/_improvise_base_task_and_forget_destinations

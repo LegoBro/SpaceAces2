@@ -27,3 +27,9 @@ execute if entity @s[tag=wp.patrolPoint.red] positioned ~ ~1.75 ~ summon text_di
 
 execute if entity @s[tag=wp.leadsToExplosiveVantagePoint] positioned ~ ~1.8 ~ summon text_display run function sa_bots:editor/waypoint_visual/nametag_macro_tiny {text:'{text:"wp.leadsToExplosiveVantagePoint",color:green}'}
 execute if entity @s[tag=wp.explosiveVantagePoint] positioned ~ ~1.8 ~ summon text_display run function sa_bots:editor/waypoint_visual/nametag_macro_tiny {text:'{text:"wp.explosiveVantagePoint",color:green}'}
+
+execute if entity @s[tag=wp.defensePoint.start] positioned ~ ~1.9 ~ summon text_display run function sa_bots:editor/waypoint_visual/nametag_macro_tiny {text:'{text:"wp.defensePoint.start",color:red}'}
+execute if entity @s[tag=wp.defensePoint.1] positioned ~ ~1.9 ~ summon text_display run function sa_bots:editor/waypoint_visual/nametag_macro_tiny {text:'{text:"wp.defensePoint.1",color:red}'}
+execute if entity @s[tag=wp.defensePoint.2] positioned ~ ~1.9 ~ summon text_display run function sa_bots:editor/waypoint_visual/nametag_macro_tiny {text:'{text:"wp.defensePoint.2",color:red}'}
+execute if entity @s[tag=wp.defensePoint.3] positioned ~ ~1.9 ~ summon text_display run function sa_bots:editor/waypoint_visual/nametag_macro_tiny {text:'{text:"wp.defensePoint.3",color:red}'}
+execute if entity @s[tag=wp.defensePoint.4] positioned ~ ~1.9 ~ summon text_display run function sa_bots:editor/waypoint_visual/nametag_macro_tiny {text:'{text:"wp.defensePoint.4",color:red}'}

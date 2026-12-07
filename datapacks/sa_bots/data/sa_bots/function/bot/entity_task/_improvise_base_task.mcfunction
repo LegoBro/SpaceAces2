@@ -28,6 +28,9 @@ execute if score #bot_objective sab.var matches 6 run function sa_bots:bot/entit
 #clear tag for rolling out to mid
 tag @s[tag=sab.botRolloutToMid] remove sab.botRolloutToMid
 
+#clear tag for forcing the objective
+tag @s[tag=sab.botMustDoObjective] remove sab.botMustDoObjective
+
 #index, assign task
 function sa_bots:bot/entity_task/get_possible_task_data
 #adopt task with no question since we know there's only 1

@@ -5,4 +5,4 @@ $scoreboard players set @s sab.signal $(index)
 playsound block.note_block.hat master @s
 
 #now open the menu again
-function sa_bots:editor/menu/4_edit_tags
+function sa_bots:editor/menu/_open_page_index

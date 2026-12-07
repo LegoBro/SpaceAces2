@@ -44,3 +44,31 @@ execute if score @s sab.botSkill matches 5.. if score #choice sab.var matches 4 
 #if we are a leader (meaning we have followers), go directly for the payload
 execute if score @s sab.botFollowers matches 1.. store result score #choice sab.var run random value 20..21
 #---------------------------------
+
+
+#blue team only beyond this point
+execute unless score @s Team matches 1 run return 1
+#=====
+
+#active payload point must exist
+execute unless entity @n[type=marker,tag=active_payload_path,distance=..300] run return 1
+#=====
+
+#don't rally teammates if we were forced to do the objective
+execute if entity @s[tag=sab.botMustDoObjective] run return 1
+execute if entity @s[tag=sab.botRolloutToMid] run return 1
+#=====
+
+#blue team: if nobody is near the payload, there's a chance we will rally some of our bot teammates to get them to push the cart
+scoreboard players set #count sab.var 0
+execute at @n[type=marker,tag=active_payload_path] store result score #count sab.var run \
+    execute if entity @e[type=#projectile:players,tag=sab.activePlayer,scores={Team=1},distance=..18]
+execute store result score #random sab.var run random value 1..100
+execute if score @s sab.botFollowers matches 1.. run scoreboard players remove #random sab.var 15
+#if nobody is near the cart and we roll a low number, rally teammates
+tag @s add sab.botRallyLead
+execute if score #count sab.var matches ..0 if score #random sab.var matches ..40 run scoreboard players set #choice sab.var 20
+execute if score #count sab.var matches ..0 if score #random sab.var matches ..33 at @n[type=marker,tag=active_payload_path] as @e[type=#projectile:players,tag=sab.botEntity,tag=!sab.botRallyLead,scores={Team=1}] run function sa_bots:bot/entity_task/improvise/4_payload/rally_teammate_chance
+execute if score #count sab.var matches ..0 if score #random sab.var matches ..33 at @n[type=marker,tag=active_payload_path] as @e[type=#projectile:players,tag=sab.botEntity,tag=!sab.botRallyLead,scores={Team=1},limit=1,sort=nearest] run function sa_bots:bot/entity_task/improvise/4_payload/rally_teammate_forced
+execute if score #count sab.var matches ..1 if score #random sab.var matches ..20 at @n[type=marker,tag=active_payload_path] as @e[type=#projectile:players,tag=sab.botEntity,tag=!sab.botRallyLead,scores={Team=1},limit=1,sort=furthest] run function sa_bots:bot/entity_task/improvise/4_payload/rally_teammate_forced
+tag @s remove sab.botRallyLead

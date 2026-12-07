@@ -34,4 +34,5 @@ execute if score #choice sab.var matches 23 run data modify storage sa_bots:gene
 execute if score #choice sab.var matches 24 run data modify storage sa_bots:generic new_task set value {id:24,name:"GO_TO_SNIPER_SPOT_FRONT_LINE",is_base_task:1,flags:{is_base_task:1,priority:5}}
 execute if score #choice sab.var matches 25 run data modify storage sa_bots:generic new_task set value {id:25,name:"GO_TO_EXPLOSIVE_VANTAGE_POINT",is_base_task:1,flags:{is_base_task:1,priority:5}}
 execute if score #choice sab.var matches 26 run data modify storage sa_bots:generic new_task set value {id:26,name:"GO_TO_SECTOR_OF_SPECIFIC_TEAMMATE",is_base_task:1,flags:{is_base_task:1,priority:13}}
+execute if score #choice sab.var matches 27 run data modify storage sa_bots:generic new_task set value {id:27,name:"GO_TO_DEFENSE_POINT",is_base_task:1,flags:{is_base_task:1,priority:24}}
 #...
