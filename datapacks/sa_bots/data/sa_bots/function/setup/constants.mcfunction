@@ -28,6 +28,8 @@ scoreboard players set #75 sab.var 75
 scoreboard players set #34 sab.var 34
 scoreboard players set #67 sab.var 67
 
+scoreboard players set #8 sab.var 8
+
 scoreboard players set #2 sab.var 2
 
 scoreboard players set #-1 sab.var -1

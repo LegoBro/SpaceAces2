@@ -21,5 +21,9 @@ execute if score #action sab.var matches 6 run function sa_bots:bot/navigation_m
 execute if score #action sab.var matches 7 run data modify entity @s data.move_targets set value []
 execute if score #action sab.var matches 7 run tag @s add sab.doNotUpdateMoveTarget
 $execute if score #action sab.var matches 7 at b-0-0-0-$(uuid4) run function sa_bots:bot/navigation_mode/1_follow_waypoints/destination_action/7_stand_on_control_point
+#8 = stand near payload
+execute if score #action sab.var matches 8 run data modify entity @s data.move_targets set value []
+execute if score #action sab.var matches 8 run tag @s add sab.doNotUpdateMoveTarget
+execute if score #action sab.var matches 8 at @e[type=pig,tag=payload,limit=1,sort=random,distance=..100] run function sa_bots:bot/navigation_mode/1_follow_waypoints/destination_action/8_stand_near_payload
 
 #...

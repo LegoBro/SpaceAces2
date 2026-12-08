@@ -2,7 +2,7 @@ scoreboard players set #found_destination sab.var 0
 
 #figure out what sector the active control point is in
 scoreboard players set #sector sab.var 0
-execute at @e[type=pig,tag=gamemode.payload,limit=1,sort=random] as @e[type=marker,tag=sab.botWaypointGeneric,tag=!wp.dontReRouteHere,limit=1,sort=nearest,distance=..20] \
+execute at @e[type=pig,tag=payload,limit=1,sort=random] as @e[type=marker,tag=sab.botWaypointGeneric,tag=!wp.dontReRouteHere,limit=1,sort=nearest,distance=..20] \
     if data entity @s data.sector store result score #sector sab.var run data get entity @s data.sector
 
 #pick a random waypoint from the sector we want to go to

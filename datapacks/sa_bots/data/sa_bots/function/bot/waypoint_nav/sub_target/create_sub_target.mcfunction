@@ -4,7 +4,7 @@
 
 #Earl, come back here again
 tp e-0-0-0-1 ~ ~ ~
-execute unless block ~ ~ ~ #sa_bots:not_solid if block ~ ~1 ~ #sa_bots:not_solid if block ~ ~2 ~ #sa_bots:not_solid run tp e-0-0-0-1 ~ ~1 ~
+execute unless block ~ ~ ~ #sa_bots:not_solid if block ~ ~1 ~ #sa_bots:not_solid if block ~ ~2 ~ #sa_bots:not_solid align y run tp e-0-0-0-1 ~ ~1 ~
 
 
 #we did it

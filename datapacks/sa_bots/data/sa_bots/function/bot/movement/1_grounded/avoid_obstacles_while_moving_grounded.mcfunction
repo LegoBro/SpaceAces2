@@ -10,7 +10,7 @@ execute if score @s sab.botTimeSinceProgress matches 2.. if block ~ ~.6 ~ #minec
 
 #try to strafe around obstacles that block our movement direction
 execute if entity @s[scores={sab.botTimeSinceProgress=2..,sab.botMoveRotationOffset=..0}] \
-    unless score @s sab.botScriptedAction matches 1.. unless score @s sab.botNavigationMode matches 0 \
+    unless score @s sab.botScriptedAction matches 1.. unless score @s sab.botNavigationMode matches 0 unless score @s sab.botNavigationMode matches 3 \
     unless block ~ ~-.1 ~ #minecraft:stairs[half=bottom] unless block ~ ~.6 ~ #minecraft:climbable \
     facing entity e-0-0-0-2 feet rotated ~ 0 \
     positioned ^ ^ ^.6 unless block ~ ~ ~ #sa_bots:not_solid run function sa_bots:bot/movement/1_grounded/try_to_strafe_around_obstacle

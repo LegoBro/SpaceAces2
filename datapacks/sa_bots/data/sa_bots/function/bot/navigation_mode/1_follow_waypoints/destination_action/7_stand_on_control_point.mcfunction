@@ -1,4 +1,4 @@
-#executed by a bot that just reached a sniper spot with the intention of sniping
+#executed by a bot that just reached a control point with the intention of standing on it
 #executed at the position that the bot should pivot around
 
 

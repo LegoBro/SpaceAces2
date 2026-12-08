@@ -15,6 +15,11 @@ execute if entity @s[scores={reload=0,totalShots=..19,sab.botSkill=6..}] unless 
 execute if entity @s[scores={reload=1..,ability.1.cooldown=..0}] \
     if function sa_bots:bot/class_logic/check_if_enemies_nearby run function sa_bots:bot/class_logic/use_ability_1
 
+#high skill: use angry medic shortly after respawning to get to the front line quickly if we don't have teammates nearby
+execute if entity @s[scores={ability.1.cooldown=..0,sab.botLifetime=..70,sab.botSkill=5..}] if function sa_bots:bot/class_logic/random_chance_10hz_skill_based \
+    unless function sa_bots:bot/class_logic/check_if_teammates_nearby unless score @s sab.botPauseTime matches 1.. run function sa_bots:bot/class_logic/use_ability_1
+
+
 #use wrist rocket while shooting at enemy
 execute if entity @s[tag=!sab.botShootingFriendlyPlayer,scores={sab.lockedOntoEnemy=3..,ability.2.cooldown=..0}] \
     run function sa_bots:bot/class_logic/use_ability_2

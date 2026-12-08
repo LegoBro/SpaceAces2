@@ -2,13 +2,18 @@ scoreboard players set #found_destination sab.var 0
 
 scoreboard players set #destination_action sab.var 0
 
-#pick a waypoint near the control point
-execute store result score #random sab.var run random value 1..3
-#might sit still on the point if we're going directly for it
-#execute if score #random sab.var matches 1..2 unless function sa_bots:bot/class_logic/random_chance_skill_based_more_likely \
-    run scoreboard players set #destination_action sab.var 7
-#pick waypoint    
-execute at @e[type=pig,tag=gamemode.payload,limit=1,sort=random] as @e[type=marker,tag=sab.botWaypointGeneric,tag=!wp.dontReRouteHere,limit=1,sort=nearest,distance=..10] run function sa_bots:bot/utility/waypoint_get_id_and_sector
+
+#might stand right next to the cart for a while
+execute store result score #random sab.var run random value 1..5
+#less likely if we want to flank enemies
+execute if entity @s[tag=sab.botWantsToFlankEnemy] run scoreboard players add #random sab.var 1
+#never do this if we're not on blue team
+execute unless score @s Team matches 1 run scoreboard players set #random sab.var 999
+#do it if we rolled low
+execute if score #random sab.var matches 1..3 run scoreboard players set #destination_action sab.var 8
+
+#pick a waypoint near the payload
+execute at @e[type=pig,tag=payload,limit=1,sort=random] as @e[type=marker,tag=sab.botWaypointGeneric,tag=!wp.dontReRouteHere,limit=1,sort=nearest,distance=..10] run function sa_bots:bot/utility/waypoint_get_id_and_sector
 
 
 #fallback 1: random waypoint, but stay on this task

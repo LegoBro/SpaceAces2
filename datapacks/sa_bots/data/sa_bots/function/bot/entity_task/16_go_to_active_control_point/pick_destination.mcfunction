@@ -3,8 +3,9 @@ scoreboard players set #found_destination sab.var 0
 scoreboard players set #destination_action sab.var 0
 
 #pick a waypoint near the control point
-execute store result score #random sab.var run random value 1..4
+
 #might sit still on the point if we're going directly for it
+execute store result score #random sab.var run random value 1..4
 execute if score #random sab.var matches 1..3 \
     run scoreboard players set #destination_action sab.var 7
 #if we're a high skill bot and we're in combat, maybe don't just sit on the point

@@ -9,11 +9,13 @@
 scoreboard players operation #x_offset sab.var = #random_aim_offset_x sab.var
 scoreboard players operation #z_offset sab.var = #random_aim_offset_z sab.var
 
-#base multiplier is based on LOS distance (assuming the target is not moving)
+#base multiplier is based on LOS distance (assuming the target is moving)
 scoreboard players set #multiplier_base sab.var 100
 execute unless score #dx sab.var matches -15..15 run scoreboard players operation #multiplier_base sab.var += #los_distance sab.var
 execute unless score #dz sab.var matches -15..15 run scoreboard players operation #multiplier_base sab.var += #los_distance sab.var
 execute if score #multiplier_base sab.var matches 116.. run scoreboard players set #multiplier_base sab.var 115
+#aim is better on stationary targets (proportional to skill level)
+execute if score #dx sab.var matches 0 if score #dz sab.var matches 0 run function sa_bots:bot/combat_logic/look_at_target/get_rotation_goal/improve_accuracy_based_on_skill
 #x multiplier based on how fast the target is moving on x axis
 scoreboard players operation #multiplier sab.var = #multiplier_base sab.var
 execute if score #dx sab.var matches 1.. run scoreboard players operation #multiplier sab.var += #dx sab.var

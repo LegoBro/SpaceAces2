@@ -46,6 +46,7 @@ execute if score @s Class matches 6 run tag @s add sab.botMayShootTeammates
 execute if score @s Class matches 1 run tag @s add sab.botWantsToFlankEnemy
 execute if score @s Class matches 8 run tag @s add sab.botWantsToFlankEnemy
 execute if score @s Class matches 11 run tag @s add sab.botWantsToFlankEnemy
+execute if score @s Class matches 13 run tag @s add sab.botWantsToFlankEnemy
 
 #some classes may want to get up in people's faces
 execute if score @s Class matches 1 run tag @s add sab.botWantsToGetCloseToEnemy
