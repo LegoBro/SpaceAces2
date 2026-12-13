@@ -13,6 +13,8 @@ execute store result score #mark_id sab.var run data get entity @s UUID[3]
 
 #should this waypoint be avoided?
 execute store result score #avoid_waypoint sab.var run execute if entity @s[tag=sab.avoidWaypoint]
+execute if entity @s[tag=sab.avoidWaypoint.notBlue] unless score #team sab.var matches 1 run scoreboard players set #avoid_waypoint sab.var 1
+execute if entity @s[tag=sab.avoidWaypoint.notRed] unless score #team sab.var matches 2 run scoreboard players set #avoid_waypoint sab.var 1
 
 #store retreived data on a marker
 execute summon marker run function sa_bots:bot/navigation_mode/1_follow_waypoints/collect_waypoint/marker_prepare_data

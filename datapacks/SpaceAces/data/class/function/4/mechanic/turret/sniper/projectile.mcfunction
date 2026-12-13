@@ -5,6 +5,8 @@ scoreboard players operation @s falloff = class.mechanic.1.turret.sniper.falloff
 scoreboard players operation @s falloffStart = class.mechanic.1.turret.sniper.falloffStart Numbers
 scoreboard players operation @s Team = #Class_Start Team
 scoreboard players operation @s id = #Class_Start id
+# Special projectile slot for helping mechanic bots monitor their turrets
+scoreboard players set @s proj.slot 100
 
 scoreboard players operation @s j = @s speed
 function projectile:ray

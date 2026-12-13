@@ -23,4 +23,10 @@ particle minecraft:sweep_attack ~ ~3 ~ 1 1 1 1 5 normal
 particle minecraft:sweep_attack ~ ~6 ~ 2 1 2 1 8 normal
 particle minecraft:sweep_attack ~ ~9 ~ 3 1 3 1 13 normal
 
+# Enemy bots are afraid of the tornado and will avoid pathing into it
+execute if score @s Team matches 1 as @e[type=marker,tag=sab.botWaypointGeneric,distance=..8] run function sa_bots:bot/utility/flag_waypoint_as_dangerous_to_non_blue_players
+execute if score @s Team matches 2 as @e[type=marker,tag=sab.botWaypointGeneric,distance=..8] run function sa_bots:bot/utility/flag_waypoint_as_dangerous_to_non_red_players
+execute unless score @s Team matches 1..2 as @e[type=marker,tag=sab.botWaypointGeneric,distance=..8] run function sa_bots:bot/utility/flag_waypoint_as_dangerous
+
+
 tag @e[type=#projectile:players,tag=hb] remove target.owner

@@ -10,6 +10,9 @@ scoreboard players operation @s arcRate = class.mechanic.1.turret.rocket.arcRate
 scoreboard players operation @s Team = #Class_Start Team
 scoreboard players operation @s id = #Class_Start id
 
+# Special projectile slot for helping mechanic bots monitor their turrets
+scoreboard players set @s proj.slot 100
+
 scoreboard players operation @s j = @s speed
 tag @s remove new
 function projectile:ray

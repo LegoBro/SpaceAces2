@@ -49,6 +49,9 @@ scoreboard players operation #using_unconditional_nav sab.var = @s sab.botUsingU
 #remember what specific tags we're looking for
 scoreboard players operation #look_for_waypoint_tag sab.var = @s sab.botLookingForWaypointTag
 
+#remember what team we're on
+scoreboard players operation #team sab.var = @s Team
+
 #by default: do not force using a subroute (some destination actions might change this)
 scoreboard players set #force_subroute sab.var 0
 
@@ -81,6 +84,10 @@ scoreboard players set #chosen_outgoing sab.var -1
 scoreboard players set #chosen_event sab.var 0
 scoreboard players set #event_failed sab.var 0
 
+#if we were told to avoid certain routes, we may ignore this advice if we're low skill or highly confident
+execute if function sa_bots:bot/navigation_mode/1_follow_waypoints/collect_waypoint/check_if_bot_ignores_danger run \
+    tag @e[type=marker,distance=..1,tag=sab.markAvoidWaypoint] remove sab.markAvoidWaypoint
+
 #now sort through generated sab.routeSort markers to see which ones we want to take
 #note: "#distance_at_this_waypoint_confirm sab.var" is the distance to destination at this waypoint
 scoreboard players set #count sab.var 0
@@ -88,6 +95,7 @@ scoreboard players set #count_valid sab.var 0
 scoreboard players set #count_avoid sab.var 0
 execute unless entity @s[tag=sab.botRunAwayFromDestination] as @e[type=marker,distance=..1,tag=sab.routeSort] run function sa_bots:bot/navigation_mode/1_follow_waypoints/collect_waypoint/routes_count_valid
 execute if entity @s[tag=sab.botRunAwayFromDestination] as @e[type=marker,distance=..1,tag=sab.routeSort] run function sa_bots:bot/navigation_mode/1_follow_waypoints/collect_waypoint/routes_count_valid_avoid_destination
+#pick a route
 execute if score #count_valid sab.var matches 1.. run function sa_bots:bot/navigation_mode/1_follow_waypoints/collect_waypoint/routes_pick_from_valid
 execute unless score #count_valid sab.var matches 1.. if score #count sab.var matches 1.. run function sa_bots:bot/navigation_mode/1_follow_waypoints/collect_waypoint/routes_pick_random
 

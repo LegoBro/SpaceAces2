@@ -25,5 +25,5 @@ execute if score @s[tag=!sab.markAvoidWaypoint] sab.markDistance > #distance_at_
 #count all routes
 scoreboard players add #count sab.var 1
 
-#count routes must be avoided
+#count routes that must be avoided
 execute if entity @s[tag=sab.markAvoidWaypoint] run scoreboard players add #count_avoid sab.var 1

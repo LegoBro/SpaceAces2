@@ -4,4 +4,7 @@ scoreboard players set @s fire 5
 function class:4/pyro/trailblazer/trail
 scoreboard players set @s ultimate_charge 0
 
+#pyro bot ignores all danger while navigating with trailblazer active
+tag @s[tag=sab.botEntity] add sab.botIgnoreDangerAtNextMove
+
 return 1
