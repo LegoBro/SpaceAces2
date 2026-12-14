@@ -10,6 +10,12 @@
 scoreboard players set #test sab.var 0
 
 
+#capture entity coordinates so we can compare to what we saw last time
+scoreboard players set #observe_player sab.var 1
+execute store result score #observe_x sab.var run data get entity @s Pos[0] 100
+execute store result score #observe_y sab.var run data get entity @s Pos[1] 100
+execute store result score #observe_z sab.var run data get entity @s Pos[2] 100
+
 #compare target coordinate to the coordinate we last saw them at
 # #bot_observed_x = last tick
 # #observe_x = this tick
@@ -22,12 +28,6 @@ scoreboard players operation #dz sab.var -= #bot_observed_z sab.var
 
 #a normal walk speed comes out to around 45
 
-
-#capture entity coordinates so we can compare to what we saw last time
-scoreboard players set #observe_player sab.var 1
-execute store result score #observe_x sab.var run data get entity @s Pos[0] 100
-execute store result score #observe_y sab.var run data get entity @s Pos[1] 100
-execute store result score #observe_z sab.var run data get entity @s Pos[2] 100
 
 #lead the shot by a lot if we're using a slow-moving projectile
 execute unless score #bot_observed_x sab.var matches 0 \

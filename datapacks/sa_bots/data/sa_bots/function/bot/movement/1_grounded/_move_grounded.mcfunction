@@ -57,6 +57,12 @@ execute if score @s sab.botPauseTime matches 1.. run \
 #avoid obstacles if time since progress > 0
 execute if score @s sab.botTimeSinceProgress matches 1.. run function sa_bots:bot/movement/1_grounded/avoid_obstacles_while_moving_grounded
 
+#we might randomly jump if outside of combat
+execute if entity @s[tag=sab.botMightJumpOutsideOfCombat] unless score @s sab.lockedOntoEnemy matches 1.. \
+    if function sa_bots:bot/class_logic/random_chance_10hz_skill_based \
+    if function sa_bots:bot/movement/misc/check_if_safe_to_randomly_jump run \
+    tag @s add sab.botJump
+
 
 #--------------------------
 #apply various multipliers to x and z velocity

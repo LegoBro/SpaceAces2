@@ -3,6 +3,8 @@
 
 #are we something that can shoot? report that
 execute store result score #enemy_shoots_back sab.var run execute if entity @s[tag=sab.possibleTargetCanShoot]
+#are we something that move? report that
+execute store result score #enemy_can_move sab.var run execute if entity @s[tag=sab.activePlayer]
 #are we a teammate? report that
 execute store result score #target_is_teammate sab.var run execute if score @s Team = #team sab.var
 

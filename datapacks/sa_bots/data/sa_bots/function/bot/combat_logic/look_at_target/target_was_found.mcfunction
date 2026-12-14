@@ -48,5 +48,11 @@ execute if entity @s[tag=sab.botWantsToGetInMeleeRange,scores={sab.botConfidence
 execute if entity @s[tag=sab.botWantsToAvoidEnemy,scores={sab.botLookMode=1..2,sab.botConfidence=..9,sab.botTargetEntityDistance=..12}] \
     if score #target_is_teammate sab.var matches 0 unless score @s sab.botTask matches 18..19 run function sa_bots:bot/navigation_mode/2_combat/avoid_target
 
+#we might randomly jump while in combat
+execute if entity @s[tag=sab.botShootingMovingOpponent,tag=!sab.botShootingFriendlyPlayer,tag=!sab.botWillNotJumpDuringCombat,scores={sab.groundedTime=1..,sab.botTimeSinceLOS=..5}] \
+    if function sa_bots:bot/class_logic/random_chance_10hz_skill_based \
+    if function sa_bots:bot/movement/misc/check_if_safe_to_randomly_jump run \
+    tag @s add sab.botJump
+
 #set cooldown for "glancing"
 execute if score @s sab.botLookMode matches 3 store result score @s sab.botGlanceTime run random value 70..100

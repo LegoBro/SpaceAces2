@@ -48,17 +48,17 @@ data modify storage sa_bots:bot_data profiles.all set value [\
     {id:35,username:"CPU_35",profile:"{}"}, \
     {id:36,username:"CPU_36",profile:"{}"}, \
     {id:37,username:"CPU_37",profile:"{}"}, \
-    {id:38,username:"CPU_37",profile:"{}"}, \
-    {id:39,username:"CPU_37",profile:"{}"}, \
-    {id:40,username:"CPU_37",profile:"{}"}, \
-    {id:41,username:"CPU_37",profile:"{}"}, \
-    {id:42,username:"CPU_37",profile:"{}"}, \
-    {id:43,username:"CPU_37",profile:"{}"}, \
-    {id:44,username:"CPU_37",profile:"{}"}, \
-    {id:45,username:"CPU_37",profile:"{}"}, \
-    {id:46,username:"CPU_37",profile:"{}"}, \
-    {id:47,username:"CPU_37",profile:"{}"}, \
-    {id:48,username:"CPU_38",profile:"{}"}, \
+    {id:38,username:"CPU_38",profile:"{}"}, \
+    {id:39,username:"CPU_39",profile:"{}"}, \
+    {id:40,username:"CPU_40",profile:"{}"}, \
+    {id:41,username:"CPU_41",profile:"{}"}, \
+    {id:42,username:"CPU_42",profile:"{}"}, \
+    {id:43,username:"CPU_43",profile:"{}"}, \
+    {id:44,username:"CPU_44",profile:"{}"}, \
+    {id:45,username:"CPU_45",profile:"{}"}, \
+    {id:46,username:"CPU_46",profile:"{}"}, \
+    {id:47,username:"CPU_47",profile:"{}"}, \
+    {id:48,username:"CPU_48",profile:"{}"}, \
     {id:49,username:"BineBot",profile:"{}"}, \
     {id:50,username:"SK_pulluxx",profile:"{}"} \
 ]

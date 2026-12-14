@@ -4,6 +4,7 @@
 
 #clean up old tags
 tag @s[tag=sab.botShootingActiveOpponent] remove sab.botShootingActiveOpponent
+tag @s[tag=sab.botShootingMovingOpponent] remove sab.botShootingMovingOpponent
 tag @s[tag=sab.botShootingFriendlyPlayer] remove sab.botShootingFriendlyPlayer
 
 #randomized reaction time based on our base reaction time
@@ -35,4 +36,5 @@ scoreboard players reset @s sab.botAttackerEntityID
 
 #track whether we're attacking something that's dangerous
 execute if score #enemy_shoots_back sab.var matches 1.. run tag @s add sab.botShootingActiveOpponent
+execute if score #enemy_can_move sab.var matches 1.. run tag @s add sab.botShootingMovingOpponent
 execute if score #target_is_teammate sab.var matches 1.. run tag @s add sab.botShootingFriendlyPlayer

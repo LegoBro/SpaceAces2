@@ -30,6 +30,14 @@ execute if score #bot_in_sector sab.var matches 13 store result score #distance 
 execute if score #bot_in_sector sab.var matches 14 store result score #distance sab.var run data get entity @s data.distanceToSector[14][0]
 execute if score #bot_in_sector sab.var matches 15 store result score #distance sab.var run data get entity @s data.distanceToSector[15][0]
 execute if score #bot_in_sector sab.var matches 16 store result score #distance sab.var run data get entity @s data.distanceToSector[16][0]
+execute if score #bot_in_sector sab.var matches 17 store result score #distance sab.var run data get entity @s data.distanceToSector[17][0]
+execute if score #bot_in_sector sab.var matches 18 store result score #distance sab.var run data get entity @s data.distanceToSector[18][0]
+execute if score #bot_in_sector sab.var matches 19 store result score #distance sab.var run data get entity @s data.distanceToSector[19][0]
+execute if score #bot_in_sector sab.var matches 20 store result score #distance sab.var run data get entity @s data.distanceToSector[20][0]
+execute if score #bot_in_sector sab.var matches 21 store result score #distance sab.var run data get entity @s data.distanceToSector[21][0]
+execute if score #bot_in_sector sab.var matches 22 store result score #distance sab.var run data get entity @s data.distanceToSector[22][0]
+execute if score #bot_in_sector sab.var matches 23 store result score #distance sab.var run data get entity @s data.distanceToSector[23][0]
+execute if score #bot_in_sector sab.var matches 24 store result score #distance sab.var run data get entity @s data.distanceToSector[24][0]
 
 #remember what sector we're in
 execute store result score #sector sab.var run data get entity @s data.sector

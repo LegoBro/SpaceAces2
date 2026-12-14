@@ -21,9 +21,9 @@ execute if entity @s[tag=sab.botHasSpecificBuildSpot,scores={ability.1.cooldown=
 
 #demolish turret if we have a better spot in mind
 execute if entity @s[tag=sab.botHasSpecificBuildSpot,scores={sab.hasTurret=1..}] run function sa_bots:bot/class_logic/use_ability_1
-#demolish turret if it hasn't done damage in a while, we have enemies nearby, and we are reaspnably confident
+#demolish turret if it hasn't done damage in a while, we have enemies nearby, and we are reasonably confident
 execute if entity @s[scores={sab.hasTurret=1..,sab.timeSinceTurretDidDamage=500..,sab.botConfidence=6..}] \
-    if function sa_bots:bot/class_logic/random_chance_10hz_skill_based_less_likely \
+    if function sa_bots:bot/class_logic/random_chance_10hz_skill_based \
     if function sa_bots:bot/class_logic/check_if_enemies_nearby run function sa_bots:bot/class_logic/use_ability_1
 #demolish turret if it hasn't done damage in a long time
 execute if entity @s[scores={sab.hasTurret=1..,sab.timeSinceTurretDidDamage=850..}] \

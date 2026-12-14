@@ -139,6 +139,8 @@ execute if score #look_for_waypoint_tag sab.var matches 100000.. run \
 execute if score #found_target sab.var matches 0 unless score #count_avoid sab.var matches 1.. unless entity @s[tag=sab.doNotUpdateMoveTarget] run function sa_bots:bot/navigation_mode/0_roam/enter_roam_forget_move_targets
 #...or wait for a second, in the case that we're avoiding some obstacle
 execute if score #found_target sab.var matches 0 if score #count_avoid sab.var matches 1.. run scoreboard players set @s sab.botPauseTime 3
+#if we had multiple options and all of them were dangerous, try to find safety!
+execute if score #found_target sab.var matches 0 if score #count_avoid sab.var matches 2.. unless score @s sab.botTask matches 28 run function sa_bots:bot/entity_task/add_non_base_task_macro {choice:28}
 
 
 #cleanup

@@ -13,6 +13,13 @@ execute if entity @s[scores={reload=0,totalShots=..6,sab.botSkill=6..}] unless e
 #shoot when we see someone
 execute if entity @s[scores={SelectedItem=0,sab.lockedOntoEnemy=3..}] run scoreboard players set @s sab.botRightClick10Hz 1
 
+#use melee dash when airborne and far away from move target
+execute if entity @s[scores={sab.lockedOntoEnemy=0,sab.airTime=4..}] \
+    if entity @s[tag=sab.botMightJumpOutsideOfCombat,scores={sab.botAngleDiffMoveAndFace=-25..25}] \
+    unless entity @s[scores={sab.botBestDistanceToTargetX=-37..37,sab.botBestDistanceToTargetZ=-37..37}] \
+    if function sa_bots:bot/class_logic/random_chance_10hz_skill_based_more_likely run \
+    function sa_bots:bot/class_logic/use_melee
+
 #todo: utilize double jump and melee movement
 
 

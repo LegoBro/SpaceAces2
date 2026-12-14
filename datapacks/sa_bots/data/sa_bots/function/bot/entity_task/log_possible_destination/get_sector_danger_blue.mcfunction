@@ -14,4 +14,12 @@ execute if score #bot_in_sector sab.var matches 12 run scoreboard players operat
 execute if score #bot_in_sector sab.var matches 13 run scoreboard players operation #danger sab.var += e-0-0-0-d sab.teamPresenceNet
 execute if score #bot_in_sector sab.var matches 14 run scoreboard players operation #danger sab.var += e-0-0-0-e sab.teamPresenceNet
 execute if score #bot_in_sector sab.var matches 15 run scoreboard players operation #danger sab.var += e-0-0-0-f sab.teamPresenceNet
-execute if score #bot_in_sector sab.var matches 16 run scoreboard players operation #danger sab.var += e-0-0-0-16 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 16 run scoreboard players operation #danger sab.var += e-0-0-0-10 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 17 run scoreboard players operation #danger sab.var += e-0-0-0-11 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 18 run scoreboard players operation #danger sab.var += e-0-0-0-12 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 19 run scoreboard players operation #danger sab.var += e-0-0-0-13 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 20 run scoreboard players operation #danger sab.var += e-0-0-0-14 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 21 run scoreboard players operation #danger sab.var += e-0-0-0-15 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 22 run scoreboard players operation #danger sab.var += e-0-0-0-16 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 23 run scoreboard players operation #danger sab.var += e-0-0-0-17 sab.teamPresenceNet
+execute if score #bot_in_sector sab.var matches 24 run scoreboard players operation #danger sab.var += e-0-0-0-18 sab.teamPresenceNet

@@ -21,7 +21,15 @@ execute if score @s sab.botSkill matches ..9 if function sa_bots:bot/combat_logi
 #=====
 
 #don't care if low damage and we have an active target
-execute if entity @s[tag=sab.botShootingActiveOpponent,scores={damage=..49,sab.botTargetEntityID=1..,sab.botLookMode=2}] run return fail
+execute if entity @s[tag=sab.botShootingActiveOpponent,tag=!sab.botShootingFriendlyPlayer,scores={damage=..39,sab.botTargetEntityID=1..,sab.botLookMode=2}] run return fail
+#=====
+
+#don't care if low damage when shooting a turret
+execute if entity @s[tag=sab.botShootingActiveOpponent,tag=!sab.botShootingMovingOpponent,scores={damage=..59,sab.botTargetEntityID=1..,sab.botLookMode=2}] run return fail
+#=====
+
+#cooperative bot who is healing a teammate will not respond (unless highly aggressive!)
+execute if entity @s[tag=sab.botShootingFriendlyPlayer,scores={sab.botCooperativeness=4..,sab.botAggression=..8,sab.botSkill=3..,sab.botLookMode=2,sab.botTargetEntityID=1..}] run return fail
 #=====
 
 

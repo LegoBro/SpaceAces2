@@ -36,5 +36,6 @@ execute if score @s sab.botTask matches 23 run return run function sa_bots:bot/e
 execute if score @s sab.botTask matches 24 run return run function sa_bots:bot/entity_task/_improvise_base_task
 execute if score @s sab.botTask matches 25 run return run function sa_bots:bot/entity_task/_improvise_base_task
 execute if score @s sab.botTask matches 26 run return run function sa_bots:bot/entity_task/_improvise_base_task
-execute if score @s sab.botTask matches 27.. run return run function sa_bots:bot/entity_task/27_go_to_defense_point/reached_destination_likely_keep_going
+execute if score @s sab.botTask matches 27 run return run function sa_bots:bot/entity_task/27_go_to_defense_point/reached_destination_likely_keep_going
+execute if score @s sab.botTask matches 28 run return run function sa_bots:bot/entity_task/28_find_safety/reached_destination
 #...

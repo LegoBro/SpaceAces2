@@ -98,6 +98,7 @@ scoreboard objectives add sab.dHealth dummy
 scoreboard objectives add sab.botWantsToDetonateStickyBomb dummy
 scoreboard objectives add sab.botShootStickyBombQuota dummy
 scoreboard objectives add sab.timeSinceTurretDidDamage dummy
+scoreboard objectives add sab.botCheckNearbyThinkTime dummy
 
 #bot waypoint navigation
 scoreboard objectives add sab.botWPSearchCooldown dummy

@@ -85,6 +85,13 @@ execute if score @s Class matches 3 run tag @s add sab.botLikesHeadshotsAtLongRa
 #some classes monitor deployables
 execute if score @s Class matches 4 run tag @s add sab.botMonitorsStickyBombs
 
+#some classes will not jump while in combat
+execute if score @s Class matches 3 run tag @s add sab.botWillNotJumpDuringCombat
+execute if score @s Class matches 5 run tag @s add sab.botWillNotJumpDuringCombat
+
+#some classes will jump outside of combat
+execute if entity @s[scores={sab.botSkill=5..,sab.botAggression=6..}] run tag @s add sab.botMightJumpOutsideOfCombat
+
 #some classes may tweak aggression or cooperativeness when at skill 4+
 execute if score @s sab.botSkill matches 4.. run function sa_bots:bot/setup/class/set_class_behavior_adjustments
 
