@@ -16,5 +16,5 @@ scoreboard players reset #nav_total_count sab.var
 scoreboard players reset #nav_show_output sab.var
 
 #log what channel is pointing to our node
-$data remove storage sa_bots:waypoint sector_nav_cache_open[{channel:$(channel)}]
-$data modify storage sa_bots:waypoint sector_nav_cache_open append value {target:$(waypoint_target),channel:$(channel)}
+$data remove storage sa_bots:waypoint_nav sector_nav_cache_open[{channel:$(channel)}]
+$data modify storage sa_bots:waypoint_nav sector_nav_cache_open append value {target:$(waypoint_target),channel:$(channel)}

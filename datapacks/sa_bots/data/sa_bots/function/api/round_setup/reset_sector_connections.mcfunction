@@ -1,11 +1,11 @@
 scoreboard players set #sector_connections_calculated sab.var 0
-data modify storage sa_bots:waypoint sector_connections set value [0,{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]}]
-
-#we will also clear sector team presence while we're in here
-function sa_bots:bot/sector_logic/presence_clear_all
+data modify storage sa_bots:waypoint_nav sector_connections set value [0,{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]}]
 
 #we will also prepare to assemble a list of conditional events per each sector
-data modify storage sa_bots:waypoint sector_conditional_events set value [0,{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]}]
+data modify storage sa_bots:waypoint_nav sector_conditional_events set value [0,{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]},{list:[]}]
+
+#clear sector team presence before killing any entities
+function sa_bots:bot/sector_logic/presence_clear_all
 
 #0,0,0 must be loaded to run the rest of this!
 execute unless loaded 0 50 0 run return fail
@@ -64,7 +64,5 @@ scoreboard players set e-0-0-0-17 sab.botInSector 23
 scoreboard players set e-0-0-0-18 sab.botInSector 24
 #sectors that connect to others sectors get tag "sab.connectedToSector.X"
 
-#get ready to track team presence
-scoreboard players add @e[type=marker,tag=sab.sectorInformation,x=0,y=50,z=0,distance=..1] sab.teamPresenceBlue 0
-scoreboard players add @e[type=marker,tag=sab.sectorInformation,x=0,y=50,z=0,distance=..1] sab.teamPresenceRed 0
-scoreboard players add @e[type=marker,tag=sab.sectorInformation,x=0,y=50,z=0,distance=..1] sab.teamPresenceNet 0
+#clear sector presence again (set all to 0s) so we're ready to go
+function sa_bots:bot/sector_logic/presence_clear_all

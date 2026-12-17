@@ -33,8 +33,8 @@ execute if score #read2 sab.var matches 23 run tag @s add sab.sector_border.23
 execute if score #read2 sab.var matches 24 run tag @s add sab.sector_border.24
 
 #now remove that first entry in list
-data remove storage sa_bots:waypoint sector_neighbors[0]
+data remove storage sa_bots:waypoint_nav sector_neighbors[0]
 
 #now read whatever the new first entry is and iterate further
-execute store result score #read2 sab.var run data get storage sa_bots:waypoint sector_neighbors[0]
+execute store result score #read2 sab.var run data get storage sa_bots:waypoint_nav sector_neighbors[0]
 execute unless score #read2 sab.var matches -1 run function sa_bots:editor/utility/update_sector_borders_iterate_list

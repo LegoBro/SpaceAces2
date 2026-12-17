@@ -1,6 +1,6 @@
-data modify storage sa_bots:waypoint sector_nav_cache set value []
-data modify storage sa_bots:waypoint sector_nav_cache_unconditional set value []
-data modify storage sa_bots:waypoint sector_nav_cache_open set value []
+data modify storage sa_bots:waypoint_nav sector_nav_cache set value []
+data modify storage sa_bots:waypoint_nav sector_nav_cache_unconditional set value []
+data modify storage sa_bots:waypoint_nav sector_nav_cache_open set value []
 
 scoreboard players set #sector_nav_cache_channel sab.var 0
 scoreboard players set #sector_nav_cache_channel_uc sab.var 0

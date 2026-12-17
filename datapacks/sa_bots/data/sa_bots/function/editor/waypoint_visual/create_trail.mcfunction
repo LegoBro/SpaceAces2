@@ -24,7 +24,7 @@ execute if score #visualize_event_names sab.var matches 1 if score #read sab.var
 #are we a different sector than the source? if so, remember it
 scoreboard players set #read1 sab.var -1
 execute if data entity @s data.sector store result score #read1 sab.var run data get entity @s data.sector
-execute if score #read1 sab.var matches 0.. unless score #sector sab.var = #read1 sab.var run data modify storage sa_bots:waypoint sector_neighbors prepend from entity @s data.sector
+execute if score #read1 sab.var matches 0.. unless score #sector sab.var = #read1 sab.var run data modify storage sa_bots:waypoint_nav sector_neighbors prepend from entity @s data.sector
 
 
 #we need to validate some event data at the end of this tick if we happened to run this

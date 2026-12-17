@@ -55,4 +55,5 @@ function sa_bots:bot/navigation_mode/1_follow_waypoints/sector_route_calc/prepar
 
 #alright, go for it
 execute store result storage sa_bots:waypoint waypoint_target int 1 run scoreboard players get #goal_id sab.var
+data modify storage sa_bots:waypoint command set value "function sa_bots:bot/navigation_mode/1_follow_waypoints/sector_route_calc/evaluate_waypoint_in_sector with storage sa_bots:waypoint"
 function sa_bots:bot/navigation_mode/1_follow_waypoints/sector_route_calc/_sector_calc_cycle

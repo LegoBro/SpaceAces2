@@ -31,5 +31,5 @@ tag @s remove sab.sector_border.23
 tag @s remove sab.sector_border.24
 
 #iterate through the list
-execute store result score #read2 sab.var run data get storage sa_bots:waypoint sector_neighbors[0]
+execute store result score #read2 sab.var run data get storage sa_bots:waypoint_nav sector_neighbors[0]
 execute unless score #read2 sab.var matches -1 run function sa_bots:editor/utility/update_sector_borders_iterate_list

@@ -25,6 +25,7 @@ The built-in tools will prevent stale references on waypoint connections.
 "sa_bots:team_composition" for data compiled on how many players are on each team and what classes they're playing
 "sa_bots:waypoint" for arguments related to working with bot waypoints
 "sa_bots:waypoint_info" for dumping the whole data of a waypoint so it can be displayed in text
+"sa_bots:waypoint_nav" for lists of information related to navigation and sectors
 
 
 # ENTITIES

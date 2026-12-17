@@ -11,7 +11,7 @@ execute store result score #visualize_event_names sab.var run execute if entity 
 #remember what sectors we connect to
 scoreboard players set #sector sab.var -1
 execute if data entity @s data.sector store result score #sector sab.var run data get entity @s data.sector
-data modify storage sa_bots:waypoint sector_neighbors set value [-1]
+data modify storage sa_bots:waypoint_nav sector_neighbors set value [-1]
 
 #iterate through our list of outgoing connections to draw trails and find sector borders
 data modify storage sa_bots:waypoint i set value 0
